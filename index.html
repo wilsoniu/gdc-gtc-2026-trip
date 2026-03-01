@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GDC + GTC 2026 出差考察旅行计划</title>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --card: #14141f;
+    --card-hover: #1a1a2e;
+    --accent: #76b900;
+    --accent2: #e63946;
+    --accent3: #4cc9f0;
+    --text: #e8e8e8;
+    --text-dim: #8a8a9a;
+    --border: #2a2a3a;
+    --gradient1: linear-gradient(135deg, #76b900 0%, #4cc9f0 100%);
+    --gradient2: linear-gradient(135deg, #e63946 0%, #ff6b6b 100%);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans SC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent3); text-decoration: none; transition: color .2s; }
+  a:hover { color: var(--accent); }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(10,10,15,0) 0%, var(--bg) 100%),
+                linear-gradient(135deg, #1a0a2e 0%, #0a1a2e 50%, #0a2e1a 100%);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 30% 50%, rgba(118,185,0,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 50%, rgba(76,201,240,0.06) 0%, transparent 50%);
+    animation: drift 20s ease-in-out infinite;
+  }
+  @keyframes drift {
+    0%,100% { transform: translate(0,0) rotate(0deg); }
+    50% { transform: translate(-2%,2%) rotate(1deg); }
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 900px; padding: 2rem; }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    background: var(--gradient1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+  .hero .subtitle {
+    font-size: 1.15rem;
+    color: var(--text-dim);
+    max-width: 600px;
+    margin: 0 auto 2rem;
+  }
+  .hero-tags { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; }
+  .hero-tags span {
+    padding: .35rem .8rem;
+    border-radius: 20px;
+    font-size: .8rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.03);
+  }
+
+  /* Container */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Section */
+  .section { padding: 4rem 0; }
+  .section-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: .5rem;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+  }
+  .section-title .icon { font-size: 1.5rem; }
+  .section-desc { color: var(--text-dim); margin-bottom: 2rem; font-size: .95rem; }
+
+  /* Conference Cards */
+  .conf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+  .conf-card {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--card);
+    transition: transform .3s, box-shadow .3s;
+  }
+  .conf-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+  .conf-card img { width: 100%; height: 200px; object-fit: cover; }
+  .conf-card-body { padding: 1.5rem; }
+  .conf-card-body h3 { font-size: 1.3rem; margin-bottom: .5rem; }
+  .conf-card-body .meta { color: var(--text-dim); font-size: .85rem; margin-bottom: 1rem; }
+  .conf-card-body .meta span { margin-right: 1rem; }
+
+  /* Pricing Table */
+  .price-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+  .price-table th {
+    text-align: left;
+    padding: .8rem 1rem;
+    background: rgba(118,185,0,0.1);
+    border-bottom: 2px solid var(--accent);
+    font-weight: 600;
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .price-table td {
+    padding: .7rem 1rem;
+    border-bottom: 1px solid var(--border);
+    font-size: .9rem;
+  }
+  .price-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .price-highlight {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .price-early { color: var(--text-dim); text-decoration: line-through; font-size: .8rem; margin-left: .3rem; }
+
+  /* Button */
+  .btn {
+    display: inline-block;
+    padding: .6rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: .85rem;
+    transition: all .2s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--gradient1); color: #000; }
+  .btn-primary:hover { opacity: .85; color: #000; }
+  .btn-secondary { background: transparent; border: 1px solid var(--accent3); color: var(--accent3); }
+  .btn-secondary:hover { background: rgba(76,201,240,0.1); }
+  .btn-danger { background: var(--gradient2); color: #fff; }
+  .btn-danger:hover { opacity: .85; color: #fff; }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent), var(--accent3), var(--accent2));
+  }
+  .day-block { margin-bottom: 2.5rem; position: relative; }
+  .day-block::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: .5rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    transform: translateX(-5px);
+  }
+  .day-header {
+    display: flex;
+    align-items: baseline;
+    gap: .8rem;
+    margin-bottom: 1rem;
+  }
+  .day-date {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .day-label {
+    font-size: .85rem;
+    color: var(--text-dim);
+    padding: .2rem .6rem;
+    border-radius: 4px;
+    background: rgba(118,185,0,0.1);
+  }
+
+  /* Event Card */
+  .event-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: .8rem;
+    transition: all .2s;
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 1rem;
+    align-items: start;
+  }
+  .event-card:hover { border-color: var(--accent); background: var(--card-hover); }
+  .event-time {
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--accent3);
+    padding-top: .15rem;
+  }
+  .event-info h4 { font-size: .95rem; font-weight: 600; margin-bottom: .3rem; }
+  .event-info .event-loc { font-size: .8rem; color: var(--text-dim); margin-bottom: .3rem; }
+  .event-info .event-desc { font-size: .82rem; color: var(--text-dim); line-height: 1.5; }
+  .event-tags { display: flex; gap: .3rem; flex-wrap: wrap; margin-top: .4rem; }
+  .event-tags .tag {
+    font-size: .7rem;
+    padding: .15rem .5rem;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .tag-ai { background: rgba(118,185,0,0.15); color: var(--accent); }
+  .tag-game { background: rgba(230,57,70,0.15); color: var(--accent2); }
+  .tag-invest { background: rgba(76,201,240,0.15); color: var(--accent3); }
+  .tag-social { background: rgba(255,183,77,0.15); color: #ffb74d; }
+  .tag-conf { background: rgba(171,71,188,0.15); color: #ab47bc; }
+  .event-action { padding-top: .15rem; }
+  .event-price {
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* Hotel & Flight Cards */
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.2rem; }
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all .2s;
+  }
+  .info-card:hover { border-color: var(--accent); }
+  .info-card h4 { font-size: 1rem; margin-bottom: .5rem; }
+  .info-card .detail { font-size: .85rem; color: var(--text-dim); margin-bottom: .3rem; }
+  .info-card .price-range { font-size: 1.1rem; font-weight: 700; color: var(--accent); }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 3rem 0;
+  }
+
+  /* Tips */
+  .tip-box {
+    background: rgba(118,185,0,0.05);
+    border: 1px solid rgba(118,185,0,0.2);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .tip-box h4 { color: var(--accent); margin-bottom: .5rem; }
+  .tip-box p { font-size: .9rem; color: var(--text-dim); }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    color: var(--text-dim);
+    font-size: .8rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .conf-grid { grid-template-columns: 1fr; }
+    .event-card { grid-template-columns: 1fr; }
+    .event-time { font-size: .8rem; }
+    .info-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Session highlight */
+  .session-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .session-block h4 { margin-bottom: .5rem; }
+  .session-list { list-style: none; }
+  .session-list li {
+    padding: .5rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: .88rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .session-list li:last-child { border-bottom: none; }
+  .session-list .s-time { color: var(--accent3); font-weight: 600; font-size: .8rem; min-width: 100px; }
+  .session-list .s-title { flex: 1; }
+  .session-list .s-speaker { color: var(--text-dim); font-size: .8rem; min-width: 150px; text-align: right; }
+
+  /* Image banner */
+  .img-banner {
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    margin: 2rem 0;
+  }
+  .img-banner img { width: 100%; height: 280px; object-fit: cover; display: block; }
+
+  /* Nav */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: .8rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-brand { font-weight: 700; font-size: 1rem; }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a { color: var(--text-dim); font-size: .85rem; font-weight: 500; }
+  .nav-links a:hover { color: var(--text); }
+  body { padding-top: 56px; }
+
+  .star-badge {
+    display: inline-block;
+    background: var(--gradient2);
+    color: #fff;
+    font-size: .65rem;
+    padding: .1rem .4rem;
+    border-radius: 4px;
+    font-weight: 700;
+    margin-left: .3rem;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="nav">
+  <div class="nav-brand">GDC + GTC 2026</div>
+  <div class="nav-links">
+    <a href="#conferences">正会</a>
+    <a href="#schedule">行程</a>
+    <a href="#hotels">酒店</a>
+    <a href="#flights">机票</a>
+    <a href="#tips">贴士</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>GDC + GTC 2026<br>美国出差考察旅行计划</h1>
+    <p class="subtitle">San Francisco → San Jose &nbsp;|&nbsp; 3月9日 - 3月16日 &nbsp;|&nbsp; 8天深度商务考察</p>
+    <div class="hero-tags">
+      <span>🎮 游戏开发</span>
+      <span>🤖 AI 创业</span>
+      <span>💰 融资投资</span>
+      <span>🌏 亚洲出海</span>
+      <span>🏛 文化考察</span>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+
+<!-- ==================== 正会信息 ==================== -->
+<section class="section" id="conferences">
+  <h2 class="section-title"><span class="icon">🎪</span> 正会信息</h2>
+  <p class="section-desc">两大顶级行业盛会的核心信息、门票价格与购票入口</p>
+
+  <div class="conf-grid">
+    <!-- GDC -->
+    <div class="conf-card">
+      <img src="images/gdc_banner.jpg" alt="GDC 2026">
+      <div class="conf-card-body">
+        <h3>GDC Festival of Gaming 2026</h3>
+        <div class="meta">
+          <span>📅 3月9日 - 13日</span>
+          <span>📍 Moscone Center, SF</span>
+        </div>
+        <p style="font-size:.88rem;color:var(--text-dim);margin-bottom:1rem;">全球最大的游戏开发者大会，2026年全面升级为 "Festival of Gaming"，涵盖设计、代码、发行、营销和投资。16个Summit社区，Luminaries Speaker Series 首次亮相。</p>
+        <p style="font-size:.82rem;color:var(--text-dim);margin-bottom:.5rem;">📍 747 Howard St, San Francisco, CA 94103</p>
+        <a href="https://gdc.informafestivals.com/2026/registrations/Attendee" target="_blank" class="btn btn-danger">购票注册 →</a>
+        <a href="https://schedule.gdconf.com/" target="_blank" class="btn btn-secondary" style="margin-left:.5rem;">查看议程</a>
+      </div>
+    </div>
+    <!-- GTC -->
+    <div class="conf-card">
+      <img src="images/gtc_banner.jpg" alt="GTC 2026">
+      <div class="conf-card-body">
+        <h3>NVIDIA GTC 2026</h3>
+        <div class="meta">
+          <span>📅 3月16日 - 19日</span>
+          <span>📍 San Jose Convention Center</span>
+        </div>
+        <p style="font-size:.88rem;color:var(--text-dim);margin-bottom:1rem;">全球首屈一指的 AI 大会。Jensen Huang 主题演讲（3/16 11am, SAP Center），500+ sessions 涵盖生成式AI、内容创作、机器人等。4天Conference Pass已售罄。</p>
+        <p style="font-size:.82rem;color:var(--text-dim);margin-bottom:.5rem;">📍 San Jose Convention Center, San Jose, CA</p>
+        <a href="https://www.nvidia.com/gtc/" target="_blank" class="btn btn-primary">购票注册 →</a>
+        <a href="https://www.nvidia.com/gtc/session-catalog/" target="_blank" class="btn btn-secondary" style="margin-left:.5rem;">Session Catalog</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- GDC Pricing -->
+  <h3 style="margin:2rem 0 1rem;font-size:1.2rem;">GDC 门票价格</h3>
+  <table class="price-table">
+    <thead><tr><th>Pass 类型</th><th>当前价格</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Festival Pass</strong></td><td><span class="price-highlight">$1,199</span><span class="price-early">早鸟 $949</span></td><td>所有会议内容、Keynote、Festival Hall、社交空间</td></tr>
+      <tr><td><strong>Game Changer Pass</strong></td><td><span class="price-highlight">$2,499</span><span class="price-early">早鸟 $1,999</span></td><td>Festival Pass 全部 + Luminaries Speaker Series + VIP座位/休息室</td></tr>
+      <tr><td><strong>Indie/Start-up Pass</strong></td><td><span class="price-highlight">$649</span><span class="price-early">早鸟 $499</span></td><td>需申请审核，适合独立开发者和初创公司</td></tr>
+      <tr><td><strong>Academic Pass</strong></td><td><span class="price-highlight">$549</span><span class="price-early">早鸟 $399</span></td><td>学术人员专用</td></tr>
+    </tbody>
+  </table>
+
+  <!-- GTC Pricing -->
+  <h3 style="margin:2rem 0 1rem;font-size:1.2rem;">GTC 门票价格</h3>
+  <table class="price-table">
+    <thead><tr><th>Pass 类型</th><th>价格</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Conference (4 Days)</strong></td><td><span class="price-highlight">$1,260</span></td><td>已售罄 — 可加入 Waitlist</td></tr>
+      <tr><td><strong>Conference (1 Day Thu)</strong></td><td><span class="price-highlight">$1,260</span></td><td>Keynote + Sessions + Exhibits + 午餐 + 礼品袋</td></tr>
+      <tr><td><strong>Exhibits Only (4 Days)</strong></td><td><span class="price-highlight">$930</span></td><td>Keynote watch party + Exhibits + Receptions</td></tr>
+      <tr><td><strong>Virtual Only</strong></td><td><span class="price-highlight" style="color:#4cc9f0;">Free</span></td><td>Keynote 直播 + 按需 Sessions</td></tr>
+      <tr><td><strong>Training Labs Add-on</strong></td><td><span class="price-highlight">$500</span></td><td>40+ 动手实验室（需搭配 4-Day Conference Pass）</td></tr>
+      <tr><td><strong>Full-Day Workshop (Sun)</strong></td><td><span class="price-highlight">$495</span></td><td>3/15 周日，8小时深度技术 Workshop</td></tr>
+    </tbody>
+  </table>
+
+  <!-- GDC AI Sessions -->
+  <div class="divider"></div>
+  <h3 style="margin:0 0 1rem;font-size:1.2rem;">GDC 正会 AI + 投资相关核心 Session</h3>
+  <div class="session-block">
+    <h4>Luminaries Speaker Series <span class="star-badge">Game Changer Only</span></h4>
+    <p style="font-size:.85rem;color:var(--text-dim);margin-bottom:.8rem;">3/10-3/12, 10:30 AM - 4:40 PM | Blue Shield of California Theater at YBCA</p>
+    <ul class="session-list">
+      <li><span class="s-time">Tue 3/10</span><span class="s-title"><strong>AI & Emerging Technology</strong> — Build "Living Games" with AI</span><span class="s-speaker">Google DeepMind, NVIDIA</span></li>
+      <li><span class="s-time">Wed 3/11</span><span class="s-title"><strong>Investment, Global Expansion</strong> — 投资、全球扩张与玩家生态</span><span class="s-speaker">Lightspeed, McKinsey, Savvy Games</span></li>
+      <li><span class="s-time">Thu 3/12</span><span class="s-title"><strong>Transmedia & Engagement</strong> — 跨媒体机遇与玩家参与</span><span class="s-speaker">SEGA, Universal Music, Mattel</span></li>
+    </ul>
+  </div>
+  <div class="session-block">
+    <h4>精选 AI + 融资 Session</h4>
+    <ul class="session-list">
+      <li><span class="s-time">Mon 10:10</span><span class="s-title">How AI is Reshaping Game Creation</span><span class="s-speaker">Google Cloud</span></li>
+      <li><span class="s-time">Mon</span><span class="s-title">Game Funding: Lessons from Outersloth</span><span class="s-speaker">Victoria Tran, Forest Willard</span></li>
+      <li><span class="s-time">Fri 1:00</span><span class="s-title">AI + Games: More Creativity in Production, Deeper Fun in Gameplay</span><span class="s-speaker">Meshy</span></li>
+      <li><span class="s-time">TBD</span><span class="s-title">Machine Learning Forum: Ask the Experts</span><span class="s-speaker">Multiple</span></li>
+      <li><span class="s-time">TBD</span><span class="s-title">AI Trends and Futures: Ask Us Anything!</span><span class="s-speaker">Bryan Catanzaro, NVIDIA VP</span></li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================== 行程时间线 ==================== -->
+<section class="section" id="schedule">
+  <h2 class="section-title"><span class="icon">📅</span> 8天行程时间线</h2>
+  <p class="section-desc">正会议程 + 周边高质量活动（AI / 游戏 / 投资 / 出海），按日排列</p>
+
+  <div class="img-banner"><img src="images/sf_golden_gate.jpg" alt="San Francisco"></div>
+
+  <div class="timeline">
+
+    <!-- Day 1 -->
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-date">Day 1 — 3/9 周一</span>
+        <span class="day-label">GDC 开幕 · San Francisco</span>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">10:10 AM</div>
+        <div class="event-info">
+          <h4>How AI is Reshaping Game Creation <span class="star-badge">正会</span></h4>
+          <div class="event-loc">📍 Room 3001, West Hall, Moscone Center</div>
+          <div class="event-desc">Google Cloud 主讲，探讨 AI 如何改变游戏创作流程</div>
+          <div class="event-tags"><span class="tag tag-ai">AI</span><span class="tag tag-conf">正会Session</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">GDC Pass</div></div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">11:00 AM</div>
+        <div class="event-info">
+          <h4>Game Accelerator Demo Day @ PGC Summit</h4>
+          <div class="event-loc">📍 715 Harrison St, San Francisco</div>
+          <div class="event-desc">加速器项目路演日，观看游戏初创公司 Demo</div>
+          <div class="event-tags"><span class="tag tag-invest">投资</span><span class="tag tag-game">游戏</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">需PGC票</div><a href="https://www.pgconnects.com/sanfrancisco/" target="_blank" style="font-size:.75rem;">注册 →</a></div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">2:00 PM</div>
+        <div class="event-info">
+          <h4>State of Gaming Summit SF</h4>
+          <div class="event-loc">📍 Roka Akor, San Francisco</div>
+          <div class="event-desc">深入探讨游戏行业宏观趋势的峰会</div>
+          <div class="event-tags"><span class="tag tag-invest">行业峰会</span><span class="tag tag-game">游戏</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">Free</div></div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">全天</div>
+        <div class="event-info">
+          <h4>Game Funding: Lessons from Outersloth <span class="star-badge">正会</span></h4>
+          <div class="event-loc">📍 Room 3005, West Hall, Moscone Center</div>
+          <div class="event-desc">Among Us 开发商 Innersloth 分享创办游戏基金 Outersloth 的经验与数据</div>
+          <div class="event-tags"><span class="tag tag-invest">融资</span><span class="tag tag-game">游戏</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">GDC Pass</div></div>
+      </div>
+    </div>
+
+    <!-- Day 2 -->
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-date">Day 2 — 3/10 周二</span>
+        <span class="day-label">亚洲市场与投资日</span>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">10:30 AM</div>
+        <div class="event-info">
+          <h4>Luminaries: AI & Emerging Technology <span class="star-badge">Game Changer</span></h4>
+          <div class="event-loc">📍 Blue Shield of California Theater at YBCA</div>
+          <div class="event-desc">Google DeepMind、NVIDIA 等 AI 领袖探讨 AI 在游戏中的前沿应用</div>
+          <div class="event-tags"><span class="tag tag-ai">AI</span><span class="tag tag-conf">正会Session</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">Game Changer</div></div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">11:00 AM</div>
+        <div class="event-info">
+          <h4>The Mobile Founders & Builders Brunch</h4>
+          <div class="event-loc">📍 Dirty Habit, Hotel Zelos 12F, San Francisco</div>
+          <div class="event-desc">移动游戏领域创始人和开发者的早午餐社交</div>
+          <div class="event-tags"><span class="tag tag-game">游戏</span><span class="tag tag-invest">创业</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">Free</div></div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">4:00 PM</div>
+        <div class="event-info">
+          <h4>GamesBeat Crossfire 2026</h4>
+          <div class="event-loc">📍 San Francisco (RSVP 获取地址)</div>
+          <div class="event-desc">GamesBeat 主办的炉边对话，探讨 AI 对游戏开发、订阅经济和中型工作室的影响</div>
+          <div class="event-tags"><span class="tag tag-ai">AI</span><span class="tag tag-game">游戏</span><span class="tag tag-invest">投资</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">Free</div><a href="https://lu.ma/nhg5a6sr" target="_blank" style="font-size:.75rem;">注册 →</a></div>
+      </div>
+
+      <div class="event-card" style="border-color:var(--accent2);">
+        <div class="event-time">5:00 PM</div>
+        <div class="event-info">
+          <h4>Gateway to Asia at GDC 2026 (Gamirror x 松竹) <span class="star-badge">熊老师推荐</span></h4>
+          <div class="event-loc">📍 Hyatt Regency SF Downtown SOMA, 2F Gallery Ballroom, 50 3rd St</div>
+          <div class="event-desc">聚焦亚洲游戏市场的唯一线下社交活动。5-6pm Networking → 6:30pm 炉边对谈"亚洲游戏市场现状与进入方式"。票已售罄，联系熊老师获取入场。</div>
+          <div class="event-tags"><span class="tag tag-game">游戏</span><span class="tag tag-invest">出海</span><span class="tag tag-social">社交</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">Free (售罄)</div><a href="https://www.eventbrite.com/e/gateway-to-asia-at-gdc-2026-tickets-1982269454299" target="_blank" style="font-size:.75rem;">详情 →</a></div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">7:30 PM</div>
+        <div class="event-info">
+          <h4>Mid-Market M&A / Corp Dev Roundtable</h4>
+          <div class="event-loc">📍 San Francisco (RSVP 获取地址)</div>
+          <div class="event-desc">游戏中端市场并购和企业发展负责人的圆桌会议</div>
+          <div class="event-tags"><span class="tag tag-invest">并购</span><span class="tag tag-invest">投资</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">Free</div></div>
+      </div>
+    </div>
+
+    <!-- Day 3 -->
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-date">Day 3 — 3/11 周三</span>
+        <span class="day-label">全天投资主题日</span>
+      </div>
+
+      <div class="event-card" style="border-color:var(--accent3);">
+        <div class="event-time">9:00 AM</div>
+        <div class="event-info">
+          <h4>GDC GP & Angel Investor Breakfast <span class="star-badge">仅20人</span></h4>
+          <div class="event-loc">📍 San Francisco (RSVP 获取地址)</div>
+          <div class="event-desc">极其私密的小型早餐会，仅限顶级基金管理人（GP）和天使投资人</div>
+          <div class="event-tags"><span class="tag tag-invest">投资</span><span class="tag tag-invest">融资</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">Free</div></div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">10:30 AM</div>
+        <div class="event-info">
+          <h4>Luminaries: Investment, Global Expansion <span class="star-badge">Game Changer</span></h4>
+          <div class="event-loc">📍 Blue Shield of California Theater at YBCA</div>
+          <div class="event-desc">Lightspeed Venture Partners、McKinsey、Savvy Games Group 等探讨游戏投资与全球扩张</div>
+          <div class="event-tags"><span class="tag tag-invest">投资</span><span class="tag tag-conf">正会Session</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">Game Changer</div></div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">3:00 PM</div>
+        <div class="event-info">
+          <h4>Japan Game Day @ GDC 2026</h4>
+          <div class="event-loc">📍 Digital Garage US, 717 Market St #100, SF</div>
+          <div class="event-desc">深入探讨日本游戏市场结构、商业实践和跨境合作机会</div>
+          <div class="event-tags"><span class="tag tag-game">游戏</span><span class="tag tag-invest">出海</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">Free</div><a href="https://lu.ma/7r47aqqx" target="_blank" style="font-size:.75rem;">注册 →</a></div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">5:00 PM</div>
+        <div class="event-info">
+          <h4>Games and Investment Salon</h4>
+          <div class="event-loc">📍 1100 Sansome St, San Francisco</div>
+          <div class="event-desc">高质量游戏投资沙龙，连接投资人、工作室领袖和平台建设者</div>
+          <div class="event-tags"><span class="tag tag-invest">投资</span><span class="tag tag-invest">融资</span><span class="tag tag-game">游戏</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">$299-$499</div><a href="https://lu.ma/6hu47pah" target="_blank" style="font-size:.75rem;">注册 →</a></div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">5:30 PM</div>
+        <div class="event-info">
+          <h4>[GDC] Industry Event with Kindred Ventures</h4>
+          <div class="event-loc">📍 San Francisco (RSVP 获取地址)</div>
+          <div class="event-desc">Kindred Ventures 主办，探讨 AI 如何重塑游戏和媒体。fal、Iconic、Mem0、Overworld 等公司 Demo</div>
+          <div class="event-tags"><span class="tag tag-ai">AI</span><span class="tag tag-invest">投资</span><span class="tag tag-game">游戏</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">Free</div><a href="https://lu.ma/z1wtesph" target="_blank" style="font-size:.75rem;">注册 →</a></div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">6:00 PM</div>
+        <div class="event-info">
+          <h4>2026 GDC Chinese Gaming Industry Gathering</h4>
+          <div class="event-loc">📍 M POT, 832 Clement St, San Francisco</div>
+          <div class="event-desc">中国游戏行业聚会，华人游戏从业者社交晚宴</div>
+          <div class="event-tags"><span class="tag tag-social">社交</span><span class="tag tag-game">游戏</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">$72</div></div>
+      </div>
+    </div>
+
+    <!-- Day 4 -->
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-date">Day 4 — 3/12 周四</span>
+        <span class="day-label">多元化与前沿技术日</span>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">9:30 AM</div>
+        <div class="event-info">
+          <h4>The A+ Room: Women Scaling with Capital</h4>
+          <div class="event-loc">📍 The Ritz-Carlton, 600 Stockton St, SF</div>
+          <div class="event-desc">关注女性创业者如何利用资本扩大规模</div>
+          <div class="event-tags"><span class="tag tag-invest">投资</span><span class="tag tag-invest">创业</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">Free</div></div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">10:30 AM</div>
+        <div class="event-info">
+          <h4>Luminaries: Transmedia & Engagement <span class="star-badge">Game Changer</span></h4>
+          <div class="event-loc">📍 Blue Shield of California Theater at YBCA</div>
+          <div class="event-desc">SEGA、Universal Music、Mattel 探讨跨媒体机遇与玩家参与</div>
+          <div class="event-tags"><span class="tag tag-game">游戏</span><span class="tag tag-conf">正会Session</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">Game Changer</div></div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">12:30 PM</div>
+        <div class="event-info">
+          <h4>Chinese In Games Industry Leader Mixer</h4>
+          <div class="event-loc">📍 San Francisco (RSVP 获取地址)</div>
+          <div class="event-desc">华人游戏行业领袖社交活动</div>
+          <div class="event-tags"><span class="tag tag-social">社交</span><span class="tag tag-invest">投资</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">Free</div></div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">2:00 PM</div>
+        <div class="event-info">
+          <h4>Unity Daily Talk: Unity AI</h4>
+          <div class="event-loc">📍 Ecosystem Coworking, 540 Howard St, 2F, SF</div>
+          <div class="event-desc">Unity 官方分享其最新 AI 工具和引擎进展</div>
+          <div class="event-tags"><span class="tag tag-ai">AI</span><span class="tag tag-game">游戏引擎</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">Free</div></div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">2:00 PM</div>
+        <div class="event-info">
+          <h4>Beyond Borders: SoloGame Asian Publishing Roadmap</h4>
+          <div class="event-loc">📍 201 Spear St, San Francisco</div>
+          <div class="event-desc">亚洲游戏发行与营销路线图，聚焦中国市场</div>
+          <div class="event-tags"><span class="tag tag-game">游戏</span><span class="tag tag-invest">出海</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">Free</div></div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">7:00 PM</div>
+        <div class="event-info">
+          <h4>The Executive After Hours Gathering</h4>
+          <div class="event-loc">📍 The Ritz-Carlton Club, 690 Market St, SF</div>
+          <div class="event-desc">高管夜间聚会，创始人和高管的深度社交</div>
+          <div class="event-tags"><span class="tag tag-social">社交</span><span class="tag tag-invest">高管</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">Free</div></div>
+      </div>
+    </div>
+
+    <!-- Day 5 -->
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-date">Day 5 — 3/13 周五</span>
+        <span class="day-label">AI + 游戏落地日</span>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">1:00 PM</div>
+        <div class="event-info">
+          <h4>AI + Game Mixer & Showcase</h4>
+          <div class="event-loc">📍 Yerba Buena Gardens, 750 Howard St, SF</div>
+          <div class="event-desc">SoulLink AI 主办，连接游戏与 AI 领域的专家和创业者，设有初创公司展示环节</div>
+          <div class="event-tags"><span class="tag tag-ai">AI</span><span class="tag tag-game">游戏</span><span class="tag tag-invest">创业</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">Free</div><a href="https://lu.ma/gdc" target="_blank" style="font-size:.75rem;">注册 →</a></div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">1:00 PM</div>
+        <div class="event-info">
+          <h4>AI + Games: More Creativity in Production (Meshy) <span class="star-badge">正会</span></h4>
+          <div class="event-loc">📍 Moscone Center</div>
+          <div class="event-desc">Meshy 展示 AI 如何在游戏生产中提升创造力和玩法深度</div>
+          <div class="event-tags"><span class="tag tag-ai">AI</span><span class="tag tag-conf">正会Session</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">GDC Pass</div></div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">5:00 PM</div>
+        <div class="event-info">
+          <h4>Happy Hour at the MADE</h4>
+          <div class="event-loc">📍 The MADE, 921 Washington St, Oakland, CA</div>
+          <div class="event-desc">在游戏博物馆的欢乐时光，轻松社交</div>
+          <div class="event-tags"><span class="tag tag-social">社交</span><span class="tag tag-game">游戏文化</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">Donation</div></div>
+      </div>
+    </div>
+
+    <!-- Day 6 -->
+    <div class="day-block" style="--dot-color: #ffb74d;">
+      <div class="day-header">
+        <span class="day-date">Day 6 — 3/14 周六</span>
+        <span class="day-label">文化与社区日 · 熊老师组团</span>
+      </div>
+
+      <div class="event-card" style="border-color:var(--accent2);">
+        <div class="event-time">全天</div>
+        <div class="event-info">
+          <h4>拜访奥克兰 MADE 游戏博物馆 <span class="star-badge">熊老师组团</span></h4>
+          <div class="event-loc">📍 The MADE, 921 Washington St, Oakland, CA 94607</div>
+          <div class="event-desc">熊老师第4次组团参观湾区唯一的全可玩视频游戏博物馆。轻松氛围中进行高质量社交，了解游戏历史与文化。从旧金山市区驾车约21分钟。</div>
+          <div class="event-tags"><span class="tag tag-game">游戏文化</span><span class="tag tag-social">社交</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">联系熊老师</div></div>
+      </div>
+    </div>
+
+    <div class="img-banner"><img src="images/san_jose.jpg" alt="San Jose"></div>
+
+    <!-- Day 7 -->
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-date">Day 7 — 3/15 周日</span>
+        <span class="day-label">AI 峰会日 · SF → San Jose</span>
+      </div>
+
+      <div class="event-card" style="border-color:var(--accent);">
+        <div class="event-time">9:00 AM</div>
+        <div class="event-info">
+          <h4>AI+ RenAIssance Conference 2026</h4>
+          <div class="event-loc">📍 San Francisco (具体地址见注册确认)</div>
+          <div class="event-desc">GDC 与 GTC 之间的重磅 AI 大会，40+ AI 领袖、30+ 顶级 AI 创业公司、2000 名参会者</div>
+          <div class="event-tags"><span class="tag tag-ai">AI</span><span class="tag tag-invest">创业</span><span class="tag tag-invest">投资</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">$69-$1,999</div><a href="https://lu.ma/renaissance26" target="_blank" style="font-size:.75rem;">注册 →</a></div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">7:30 PM</div>
+        <div class="event-info">
+          <h4>2026 GTC Welcome Mixer</h4>
+          <div class="event-loc">📍 San Jose (RSVP 获取地址)</div>
+          <div class="event-desc">EPIC Connector 主办，仅限 30-50 位顶尖 AI 创始人和投资人的欢迎酒会</div>
+          <div class="event-tags"><span class="tag tag-ai">AI</span><span class="tag tag-invest">投资</span><span class="tag tag-social">社交</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">Free</div><a href="https://lu.ma/2026GTC" target="_blank" style="font-size:.75rem;">注册 →</a></div>
+      </div>
+    </div>
+
+    <!-- Day 8 -->
+    <div class="day-block">
+      <div class="day-header">
+        <span class="day-date">Day 8 — 3/16 周一</span>
+        <span class="day-label">GTC 开幕 · Jensen Huang Keynote</span>
+      </div>
+
+      <div class="event-card" style="border-color:var(--accent);">
+        <div class="event-time">11:00 AM</div>
+        <div class="event-info">
+          <h4>NVIDIA GTC 2026 Keynote — Jensen Huang <span class="star-badge">必看</span></h4>
+          <div class="event-loc">📍 SAP Center, San Jose, CA</div>
+          <div class="event-desc">NVIDIA CEO Jensen Huang 主题演讲，发布最新 AI 技术和产品。建议提前到场，先看 GTC Live Pregame</div>
+          <div class="event-tags"><span class="tag tag-ai">AI</span><span class="tag tag-conf">正会Keynote</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">GTC Pass</div></div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">4:30 PM</div>
+        <div class="event-info">
+          <h4>NVIDIA GTC Side Event Mixer</h4>
+          <div class="event-loc">📍 San Jose (RSVP 获取地址)</div>
+          <div class="event-desc">汇集 AI 架构师、企业高管和投资人的邀请制酒会</div>
+          <div class="event-tags"><span class="tag tag-ai">AI</span><span class="tag tag-invest">投资</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">Free</div><a href="https://lu.ma/w9j8m7zq" target="_blank" style="font-size:.75rem;">注册 →</a></div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">6:00 PM</div>
+        <div class="event-info">
+          <h4>GPU Markets After Hours @ GTC</h4>
+          <div class="event-loc">📍 San Jose (RSVP 获取地址)</div>
+          <div class="event-desc">讨论 GPU 市场、定价和供需的私密聚会</div>
+          <div class="event-tags"><span class="tag tag-ai">AI</span><span class="tag tag-invest">硬件</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">Free</div><a href="https://lu.ma/bn3msyt1" target="_blank" style="font-size:.75rem;">注册 →</a></div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-time">6:00 PM</div>
+        <div class="event-info">
+          <h4>NVIDIA GTC 2026 Happy Hour: AI Builders Party</h4>
+          <div class="event-loc">📍 San Jose (RSVP 获取地址)</div>
+          <div class="event-desc">汇集老式游戏、前沿 AI 和机器人技术的欢乐时光</div>
+          <div class="event-tags"><span class="tag tag-ai">AI</span><span class="tag tag-game">游戏</span><span class="tag tag-social">社交</span></div>
+        </div>
+        <div class="event-action"><div class="event-price">Free</div><a href="https://lu.ma/975masw4" target="_blank" style="font-size:.75rem;">注册 →</a></div>
+      </div>
+    </div>
+
+  </div><!-- end timeline -->
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================== 酒店推荐 ==================== -->
+<section class="section" id="hotels">
+  <h2 class="section-title"><span class="icon">🏨</span> 酒店推荐</h2>
+  <p class="section-desc">按会议阶段分区推荐，优先步行可达 Moscone Center 和 San Jose Convention Center</p>
+
+  <h3 style="margin-bottom:1rem;font-size:1.1rem;">GDC 期间 · San Francisco (3/8 - 3/14)</h3>
+  <div class="info-grid">
+    <div class="info-card">
+      <h4>San Francisco Marriott Marquis ⭐</h4>
+      <div class="detail">📍 780 Mission St, SF — 步行 2 分钟到 Moscone</div>
+      <div class="detail">GDC 官方合作酒店，最近最方便</div>
+      <div class="price-range">$300 - $500 / 晚</div>
+      <a href="https://www.marriott.com/hotels/travel/sfodt-san-francisco-marriott-marquis/" target="_blank" style="font-size:.8rem;">查看 →</a>
+    </div>
+    <div class="info-card">
+      <h4>W San Francisco</h4>
+      <div class="detail">📍 181 3rd St, SF — 步行 1 分钟到 Moscone</div>
+      <div class="detail">紧邻会场，多个 GDC 周边活动在此举办</div>
+      <div class="price-range">$350 - $500 / 晚</div>
+      <a href="https://www.marriott.com/hotels/travel/sfowh-w-san-francisco/" target="_blank" style="font-size:.8rem;">查看 →</a>
+    </div>
+    <div class="info-card">
+      <h4>Hyatt Regency SF Downtown SOMA</h4>
+      <div class="detail">📍 50 3rd St, SF — 步行 5 分钟</div>
+      <div class="detail">Gateway to Asia 活动举办地</div>
+      <div class="price-range">$250 - $400 / 晚</div>
+      <a href="https://www.hyatt.com/hyatt-regency/en-US/sfodr-hyatt-regency-san-francisco-downtown-soma" target="_blank" style="font-size:.8rem;">查看 →</a>
+    </div>
+    <div class="info-card">
+      <h4>The Mosser Hotel 💰</h4>
+      <div class="detail">📍 54 4th St, SF — 步行 3 分钟</div>
+      <div class="detail">性价比之选，位置优越</div>
+      <div class="price-range">$150 - $250 / 晚</div>
+      <a href="https://www.themosser.com/" target="_blank" style="font-size:.8rem;">查看 →</a>
+    </div>
+    <div class="info-card">
+      <h4>Canopy by Hilton SF SoMa</h4>
+      <div class="detail">📍 250 4th St, SF — 步行 3 分钟</div>
+      <div class="detail">新酒店，现代设计风格</div>
+      <div class="price-range">$250 - $400 / 晚</div>
+      <a href="https://www.hilton.com/en/hotels/sfosopy-canopy-san-francisco-soma/" target="_blank" style="font-size:.8rem;">查看 →</a>
+    </div>
+    <div class="info-card">
+      <h4>Hotel Zelos (Viceroy)</h4>
+      <div class="detail">📍 12 4th St, SF — 步行 5 分钟</div>
+      <div class="detail">Mobile Founders Brunch 举办地，精品酒店</div>
+      <div class="price-range">$200 - $350 / 晚</div>
+      <a href="https://www.viceroyhotelsandresorts.com/en/zelos" target="_blank" style="font-size:.8rem;">查看 →</a>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <h4>GDC 官方酒店预订</h4>
+    <p>通过 Convention Housing Partners 预订可享折扣价。电话: US 866-561-0540 / 国际 +1-415-813-6088 opt 6 | 邮箱: <a href="mailto:GDC@chphousing.com">GDC@chphousing.com</a></p>
+  </div>
+
+  <h3 style="margin:2rem 0 1rem;font-size:1.1rem;">GTC 期间 · San Jose (3/15 - 3/16+)</h3>
+  <div class="info-grid">
+    <div class="info-card">
+      <h4>San Jose Marriott ⭐</h4>
+      <div class="detail">📍 301 S Market St — Convention Center 旁</div>
+      <div class="price-range">$250 - $400 / 晚</div>
+      <a href="https://www.marriott.com/hotels/travel/sjcsj-san-jose-marriott/" target="_blank" style="font-size:.8rem;">查看 →</a>
+    </div>
+    <div class="info-card">
+      <h4>Hilton San Jose</h4>
+      <div class="detail">📍 300 Almaden Blvd — Convention Center 对面</div>
+      <div class="price-range">$200 - $350 / 晚</div>
+      <a href="https://www.hilton.com/en/hotels/sjcshhf-hilton-san-jose/" target="_blank" style="font-size:.8rem;">查看 →</a>
+    </div>
+    <div class="info-card">
+      <h4>AC Hotel by Marriott San Jose</h4>
+      <div class="detail">📍 Downtown San Jose — 步行可达</div>
+      <div class="price-range">$180 - $300 / 晚</div>
+      <a href="https://www.marriott.com/hotels/travel/sjcac-ac-hotel-san-jose-downtown/" target="_blank" style="font-size:.8rem;">查看 →</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================== 机票建议 ==================== -->
+<section class="section" id="flights">
+  <h2 class="section-title"><span class="icon">✈️</span> 机票建议</h2>
+  <p class="section-desc">中国直飞旧金山（SFO）主要航线，建议提前 4-6 周预订</p>
+
+  <table class="price-table">
+    <thead><tr><th>航空公司</th><th>出发城市</th><th>航线</th><th>参考往返价格</th><th>飞行时间</th></tr></thead>
+    <tbody>
+      <tr><td><strong>美联航 United</strong></td><td>北京 PEK</td><td>PEK → SFO 直飞</td><td class="price-highlight">~$995+</td><td>~11.5h</td></tr>
+      <tr><td><strong>美联航 United</strong></td><td>上海 PVG</td><td>PVG → SFO 直飞</td><td class="price-highlight">~$800+</td><td>~11h</td></tr>
+      <tr><td><strong>国航 Air China</strong></td><td>北京 PEK</td><td>PEK → SFO 直飞</td><td class="price-highlight">~$800+</td><td>~11.5h</td></tr>
+      <tr><td><strong>东航 China Eastern</strong></td><td>上海 PVG</td><td>PVG → SFO 直飞</td><td class="price-highlight">~$750+</td><td>~11h</td></tr>
+      <tr><td><strong>南航 China Southern</strong></td><td>广州 CAN</td><td>CAN → SFO 直飞</td><td class="price-highlight">~$700+</td><td>~12h</td></tr>
+      <tr><td><strong>国泰 Cathay Pacific</strong></td><td>多城市</td><td>经香港 HKG 转机</td><td class="price-highlight">~$600+</td><td>~15h+</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin:2rem 0 1rem;font-size:1.1rem;">旧金山 → 圣何塞 交通</h3>
+  <div class="info-grid">
+    <div class="info-card">
+      <h4>Caltrain 火车 🚆</h4>
+      <div class="detail">SF 4th & King → San Jose Diridon</div>
+      <div class="detail">约 1.5 小时，$10-15</div>
+      <div class="price-range">推荐</div>
+    </div>
+    <div class="info-card">
+      <h4>Uber / Lyft 🚗</h4>
+      <div class="detail">约 1 小时（视交通状况）</div>
+      <div class="detail">$50-80 单程</div>
+      <div class="price-range">方便灵活</div>
+    </div>
+    <div class="info-card">
+      <h4>租车自驾 🚙</h4>
+      <div class="detail">约 50 英里 / 80 公里</div>
+      <div class="detail">$40-80/天 + 油费</div>
+      <div class="price-range">自由度最高</div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <h4>机票预订建议</h4>
+    <p>建议到达日期: 3月8日（周六），提前一天适应时差。返程日期: 3月16日晚或17日，如需参加更多 GTC 活动可延至 3/19。推荐使用 <a href="https://www.google.com/travel/flights" target="_blank">Google Flights</a> 或 <a href="https://www.skyscanner.com" target="_blank">Skyscanner</a> 比价。</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================== 实用贴士 ==================== -->
+<section class="section" id="tips">
+  <h2 class="section-title"><span class="icon">💡</span> 实用贴士</h2>
+
+  <div class="info-grid">
+    <div class="tip-box">
+      <h4>活动注册提醒</h4>
+      <p>大部分周边活动需要在 <a href="https://lu.ma" target="_blank">lu.ma</a> 或 <a href="https://www.eventbrite.com" target="_blank">Eventbrite</a> 提前注册。热门活动（如 GP Breakfast、Gateway to Asia）名额有限，建议立即注册。</p>
+    </div>
+    <div class="tip-box">
+      <h4>熊老师活动</h4>
+      <p>3/10 Gateway to Asia 票已售罄，需联系熊老师获取入场机会。3/14 MADE 博物馆组团参观也需提前跟熊老师确认。</p>
+    </div>
+    <div class="tip-box">
+      <h4>天气与穿着</h4>
+      <p>旧金山 3 月平均气温 10-16°C，早晚偏凉。建议穿层叠式着装，携带轻薄外套。会议场所 Smart Casual 即可。</p>
+    </div>
+    <div class="tip-box">
+      <h4>签证与入境</h4>
+      <p>持中国护照需 B1/B2 签证。GDC 可提供官方邀请函，注册后在 <a href="https://gdconf.com/plan-your-trip/" target="_blank">Plan Your Trip</a> 页面申请。建议预留充足时间办理。</p>
+    </div>
+    <div class="tip-box">
+      <h4>更多活动资源</h4>
+      <p>
+        <a href="https://www.gdcparties.com/" target="_blank">gdcparties.com</a> — 最全 GDC 周边活动列表<br>
+        <a href="https://luma.com/gdc" target="_blank">lu.ma/gdc</a> — GDC lu.ma 活动日历<br>
+        <a href="https://luma.com/nvidia-gtc" target="_blank">lu.ma/nvidia-gtc</a> — GTC lu.ma 活动日历<br>
+        <a href="https://docs.google.com/spreadsheets/d/19kK0V_1EK8NQEcXRaaB8Yviwlq-wk0ZLzOSai5bBwd4/htmlview" target="_blank">Google Sheets 活动表</a> — 完整活动数据库
+      </p>
+    </div>
+    <div class="tip-box">
+      <h4>社交名片</h4>
+      <p>建议准备英文名片或使用 <a href="https://www.linkedin.com" target="_blank">LinkedIn</a> 二维码。GDC/GTC 是极佳的 networking 场合，每天至少参加一个社交活动。</p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <p>GDC + GTC 2026 出差考察旅行计划 V3 &nbsp;|&nbsp; 为 Wilson 定制 &nbsp;|&nbsp; 由 Manus AI 生成</p>
+  <p style="margin-top:.5rem;">数据来源: gdconf.com, nvidia.com/gtc, lu.ma, gdcparties.com, eventbrite.com</p>
+</footer>
+
+</body>
+</html>
